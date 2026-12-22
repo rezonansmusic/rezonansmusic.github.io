@@ -62,7 +62,7 @@ input:not([type=range]),select,textarea{background:var(--low);border-color:var(-
 @media(max-width:640px){.tournament-pair{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:5px}.tournament-pair .duel-card{padding:7px;gap:7px}.tournament-pair .versus{font-size:10px;letter-spacing:0}.tournament-pair .duel-card .pick-label{padding:7px;font-size:11px}.tournament-head h2{font-size:20px}.bracket-round{flex-basis:170px}.size-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.champion{padding:16px}.champion h2{font-size:23px}}
 
 #accountDialog{max-width:540px;width:calc(100% - 28px);max-height:90vh;overflow:auto} #accountDialog h2{margin:0 0 6px} #accountDialog .account-head{display:flex;align-items:center;justify-content:space-between;gap:12px} #accountDialog .account-grid{display:grid;gap:12px} #accountDialog section{border:1px solid var(--line);background:var(--low);padding:14px;border-radius:12px;margin-top:14px} #accountDialog h3{margin:0 0 8px} #accountDialog .account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} #accountStatus{padding:10px;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere} #accountDialog input:not([type=checkbox]),#accountDialog textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px} #accountDialog .field{margin:10px 0} #accountDialog [hidden]{display:none!important} #accountBtn{white-space:nowrap} #cloudSide{overflow-wrap:anywhere}
-</style>
+.auth-separator{display:flex;align-items:center;gap:10px;margin:17px 0;color:var(--muted);font-size:12px}.auth-separator::before,.auth-separator::after{content:"";height:1px;flex:1;background:var(--line)}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}.auth-tabs button{width:100%}#emailAuthForm label,#recoveryForm label{display:grid;gap:6px}#emailAuthStatus,#recoveryStatus{font-size:13px;color:var(--accent);white-space:pre-wrap;overflow-wrap:anywhere}#emailAuthStatus:empty,#recoveryStatus:empty{display:none}#emailAuthForm .account-actions button{font-size:12px;padding:8px}#accountDialog .account-grid [hidden]{display:none!important}</style>
 </head>
 <body>
 <div class="shell" id="shell">
@@ -132,9 +132,20 @@ input:not([type=range]),select,textarea{background:var(--low);border-color:var(-
 <dialog id="accountDialog" class="dialog" aria-labelledby="accountTitle">
 <div class="account-head"><h2 id="accountTitle">Rezonans hesabı</h2><button id="accountClose" type="button" aria-label="Kapat">×</button></div>
 <p id="accountStatus" role="status" aria-live="polite">Bağlantı hazırlanıyor…</p>
-<section id="guestAccount"><h3>Arşivin her yerde yanında</h3><p>Üyelik isteğe bağlı. Misafir arşivin tarayıcıda kalır; hesabına giriş yaptığında ayrı bir arşiv açılır.</p><div class="account-actions"><button class="primary" id="googleLogin" type="button" disabled>Google ile giriş yap</button></div><p class="muted">Google girişi test aşamasında. E-posta ve şifre ile üyelik, doğrulama servisi kurulduğunda eklenecek.</p></section>
+<section id="guestAccount"><h3>Arşivin her yerde yanında</h3><p>Üyelik isteğe bağlı. Misafir arşivin tarayıcıda kalır; hesabına giriş yaptığında ayrı bir arşiv açılır.</p><div class="account-actions"><button class="primary" id="googleLogin" type="button" disabled>Google ile giriş yap</button></div><div class="auth-separator"><span>veya e-posta ile</span></div>
+<div class="auth-tabs" role="group" aria-label="E-posta üyeliği"><button id="emailLoginTab" type="button" class="primary" aria-pressed="true">Giriş yap</button><button id="emailSignupTab" type="button" aria-pressed="false">Kayıt ol</button></div>
+<form id="emailAuthForm" class="account-grid">
+<label>E-posta adresi<input type="email" id="emailAuthAddress" required maxlength="254" autocomplete="email" placeholder="ornek@eposta.com"></label>
+<label id="emailPasswordLabel">Şifre<input type="password" id="emailAuthPassword" required maxlength="128" autocomplete="current-password"></label>
+<label id="emailConfirmLabel" hidden>Şifreyi tekrar gir<input type="password" id="emailAuthConfirm" maxlength="128" autocomplete="new-password"></label>
+<p id="emailAuthHint" class="muted" hidden></p>
+<button id="emailAuthSubmit" type="submit" class="primary" disabled>Giriş yap</button>
+<div class="account-actions"><button id="emailForgotTab" type="button">Şifremi unuttum</button><button id="emailResend" type="button">Doğrulama e-postasını yeniden gönder</button><button id="emailBackTab" type="button" hidden>Girişe dön</button></div>
+<p id="emailAuthStatus" role="status" aria-live="polite"></p>
+</form><p class="muted">Google girişi test aşamasında. Üyelik isteğe bağlıdır.</p></section>
+<section id="passwordRecovery" hidden><h3>Yeni şifre belirle</h3><p id="recoveryIdentity"></p><form id="recoveryForm" class="account-grid"><label>Yeni şifre<input id="recoveryPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><label>Yeni şifreyi tekrar gir<input id="recoveryConfirm" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><button id="recoverySave" type="submit" class="primary">Şifreyi kaydet</button><button id="recoveryCancel" type="button">Vazgeç ve çıkış yap</button><p id="recoveryStatus" role="status" aria-live="polite"></p></form></section>
 <div id="memberAccount" hidden>
-<section><h3>Bulut arşivi</h3><p id="accountIdentity"></p><p class="muted">Puanlamalar, listeler, favoriler ve sanatçı notları yalnızca hesabına kaydedilir. Bu cihazdaki hesap önbelleği çevrimdışı düzenlemeleri korur.</p><div class="account-actions"><button id="cloudSyncBtn" type="button" class="primary">Şimdi eşitle</button><button id="guestImportBtn" type="button">Misafir arşivini kopyala</button><button id="signOutBtn" type="button">Çıkış yap</button></div><div id="accountConflict" hidden><p>Yerel arşiv ve bulut arşivi değişmiş. Otomatik üzerine yazma durduruldu. Önce JSON yedeği al.</p><div class="account-actions"><button id="conflictDownload" type="button">Yerel JSON yedeği</button><button id="conflictRemote" type="button">Buluttakini kullan</button><button id="conflictLocal" type="button">Yereldekini gönder</button></div></div></section>
+<section><h3>Bulut arşivi</h3><p id="accountIdentity"></p><p class="muted">Puanlamalar, listeler, favoriler ve sanatçı notları yalnızca hesabına kaydedilir. Bu cihazdaki hesap önbelleği çevrimdışı düzenlemeleri korur.</p><div class="account-actions"><button id="cloudSyncBtn" type="button" class="primary">Şimdi eşitle</button><button id="guestImportBtn" type="button">Misafir arşivini kopyala</button><button id="memberPasswordReset" type="button">Şifre belirle / değiştir</button><button id="signOutBtn" type="button">Çıkış yap</button></div><div id="accountConflict" hidden><p>Yerel arşiv ve bulut arşivi değişmiş. Otomatik üzerine yazma durduruldu. Önce JSON yedeği al.</p><div class="account-actions"><button id="conflictDownload" type="button">Yerel JSON yedeği</button><button id="conflictRemote" type="button">Buluttakini kullan</button><button id="conflictLocal" type="button">Yereldekini gönder</button></div></div></section>
 <section><h3>Profil ayarları</h3><form id="memberProfile" class="account-grid"><label>Kullanıcı adı<input id="accountUsername" required maxlength="32" minlength="3" pattern="[a-z0-9_]{3,32}" placeholder="rezonans_kullanici" autocomplete="off"></label><label>Görünen ad<input id="accountDisplayName" maxlength="80"></label><label>Hakkımda<textarea id="accountBio" rows="3" maxlength="500"></textarea></label><label><input id="accountPublic" type="checkbox"> Profilim herkese açık olsun</label><p class="muted">Yalnızca kullanıcı adı, görünen ad ve hakkımda bilgisi herkese açılır. Puanlamaların ve arşivin her zaman özeldir.</p><button type="submit" id="profileSave" class="primary" disabled>Profili kaydet</button><p id="profileStatus" role="status"></p></form></section>
 </div></dialog>
 <dialog class="dialog" id="confirmDialog"><h2 id="dialogTitle">Emin misin?</h2><p id="dialogText"></p><form method="dialog" class="form-actions"><button value="cancel">Vazgeç</button><button class="danger" value="confirm">Onayla</button></form></dialog>
@@ -379,7 +390,7 @@ const accountKeys=id=>guestKeys.map(k=>k+'.account.'+id);
 const same=(a,b)=>canonical(a)===canonical(b);
 function canonical(x){if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';return JSON.stringify(x)}
 function cloudStatus(msg){$('accountStatus').textContent=msg;$('cloudSide').textContent=cloudUser?'Hesap arşivi · '+msg:'Misafir arşivi · Bu tarayıcıda saklanır.';$('accountBtn').textContent=cloudUser?(cloudMeta.dirty?'♙ Hesabım •':'♙ Hesabım'):'♙ Hesap'}
-function controls(){const active=!!cloudUser; $('guestAccount').hidden=active;$('memberAccount').hidden=!active;$('accountConflict').hidden=!cloudConflict;$('googleLogin').disabled=!cloudClient||cloudLoading;$('cloudSyncBtn').disabled=!active||cloudBusy||cloudLoading;$('guestImportBtn').disabled=!active||cloudLoading;$('signOutBtn').disabled=!active||cloudBusy||cloudLoading;$('profileSave').disabled=!active||!cloudPrepared||cloudLoading;for(const id of ['conflictRemote','conflictLocal'])$(id).disabled=cloudBusy||cloudLoading;}
+function controls(){const active=!!cloudUser;const recovering=!!recoverId;$('guestAccount').hidden=active||recovering;$('memberAccount').hidden=!active||recovering;$('passwordRecovery').hidden=!recovering;$('accountClose').disabled=recovering;updateEmailControls();$('accountConflict').hidden=!cloudConflict;$('googleLogin').disabled=!cloudClient||cloudLoading||authBusy||recovering;$('cloudSyncBtn').disabled=!active||cloudBusy||cloudLoading;$('guestImportBtn').disabled=!active||cloudLoading;$('signOutBtn').disabled=!active||cloudBusy||cloudLoading;$('profileSave').disabled=!active||!cloudPrepared||cloudLoading;for(const id of ['conflictRemote','conflictLocal'])$(id).disabled=cloudBusy||cloudLoading;}
 function readMeta(id){try{const m=JSON.parse(localStorage.getItem(metadataKey(id))||'null');if(m&&Number.isSafeInteger(m.revision)&&m.revision>=0&&typeof m.dirty==='boolean')return m}catch{}return {revision:0,dirty:false}}
 function writeMeta(){if(!cloudUser)return false;try{localStorage.setItem(metadataKey(cloudUser.id),JSON.stringify(cloudMeta));return true}catch{cloudStorageFailed=true;return false}}
 function rawArchive(ks){const read=(k,fallback)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(fallback));return {version:1,records:read(ks[0],[]),playlists:read(ks[1],[]),extras:read(ks[2],{artists:[],wrapped:[]})}}
@@ -448,8 +459,8 @@ async function selectAccount(user){
  else cloudStatus('Misafir olarak kullanıyorsun.');
 }
 $('accountBtn').addEventListener('click',()=>{if(!$('accountDialog').open)$('accountDialog').showModal();if(cloudUser&&!cloudPrepared&&!cloudLoading)loadMyProfile(cloudUser.id,cloudEpoch)});
-$('accountClose').addEventListener('click',()=>$('accountDialog').close());
-$('googleLogin').addEventListener('click',async()=>{if(!cloudClient)return;$('googleLogin').disabled=true;cloudStatus('Google girişine yönlendiriliyor…');try{const r=await cloudClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE_URL}});if(r.error)throw r.error}catch(e){cloudStatus('Google girişine bağlanılamadı: '+(e?.message||'Hata'));controls()}});
+$('accountClose').addEventListener('click',()=>{if(!recoverId){clearPasswords();$('accountDialog').close()}});$('accountDialog').addEventListener('cancel',e=>{if(recoverId)e.preventDefault();else clearPasswords()});
+$('googleLogin').addEventListener('click',async()=>{if(!cloudClient||authBusy||recoverId)return;clearPasswords();$('googleLogin').disabled=true;cloudStatus('Google girişine yönlendiriliyor…');try{const r=await cloudClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE_URL}});if(r.error)throw r.error}catch(e){cloudStatus('Google girişine bağlanılamadı: '+(e?.message||'Hata'));controls()}});
 $('cloudSyncBtn').addEventListener('click',()=>syncCloud(true));
 $('conflictDownload').addEventListener('click',()=>$('exportBtn').click());
 $('conflictRemote').addEventListener('click',()=>{if(confirm('Yerel hesabındaki arşiv buluttaki sürümle değiştirilecek. JSON yedeği aldın mı?'))syncCloud(true,'remote')});
@@ -462,18 +473,127 @@ $('memberProfile').addEventListener('submit',async e=>{e.preventDefault();if(!cl
  finally{if(currentAccount(id,epoch))controls()}});
 window.addEventListener('online',()=>{if(cloudUser&&cloudMeta.dirty&&!cloudConflict)syncCloud(false)});
 window.addEventListener('storage',e=>{if(cloudUser&&[key,listKey,metaKey,metadataKey(cloudUser.id)].includes(e.key)){cloudConflict=true;cloudStorageFailed=true;cloudStatus('Başka sekmede hesap arşivi değişti. Bu sekmede JSON yedeği al ve yeniden yükle.');controls();}});
+
+/* Rezonans 7.1: email/password and password recovery. Credentials are only sent to Supabase Auth. */
+let emailMode='login',authBusy=false,recoverId=null,recoveryRequestedId=null,authEventSequence=0;
+let authCallbackPending=false;
+function clearPasswords(){for(const id of ['emailAuthPassword','emailAuthConfirm','recoveryPassword','recoveryConfirm'])$(id).value=''}
+function setEmailMode(mode,clear=true){
+ emailMode=mode;if(clear)clearPasswords();
+ const signup=mode==='signup',forgot=mode==='forgot';
+ $('emailPasswordLabel').hidden=forgot;$('emailAuthPassword').required=!forgot;$('emailAuthPassword').disabled=forgot;
+ $('emailAuthPassword').minLength=signup?8:1;$('emailAuthPassword').autocomplete=signup?'new-password':'current-password';
+ $('emailConfirmLabel').hidden=!signup;$('emailAuthConfirm').required=signup;$('emailAuthConfirm').disabled=!signup;
+ $('emailAuthHint').hidden=!signup&&!forgot;
+ $('emailAuthHint').textContent=signup?'En az 8 karakter kullan. Onay bağlantısını kaydolduğun tarayıcıda aç.':'Şifre sıfırlama bağlantısını istekte bulunduğun tarayıcıda aç.';
+ $('emailAuthSubmit').textContent=signup?'Hesap oluştur':forgot?'Sıfırlama bağlantısı gönder':'Giriş yap';
+ $('emailLoginTab').classList.toggle('primary',mode==='login');$('emailSignupTab').classList.toggle('primary',signup);
+ $('emailLoginTab').setAttribute('aria-pressed',String(mode==='login'));$('emailSignupTab').setAttribute('aria-pressed',String(signup));
+ $('emailForgotTab').hidden=forgot;$('emailResend').hidden=forgot;$('emailBackTab').hidden=!forgot;
+ $('emailAuthStatus').textContent='';updateEmailControls();
+}
+function updateEmailControls(){
+ const disabled=!cloudClient||cloudLoading||authBusy||!!recoverId;
+ for(const id of ['emailAuthSubmit','emailLoginTab','emailSignupTab','emailForgotTab','emailResend','emailBackTab'])$(id).disabled=disabled;
+ $('memberPasswordReset').disabled=!cloudClient||!cloudUser?.email||cloudLoading||authBusy;
+ $('recoverySave').disabled=!cloudClient||!recoverId||authBusy;$('recoveryCancel').disabled=authBusy;
+}
+function authError(e,mode){
+ const code=e?.code||'';
+ if(code==='email_not_confirmed')return 'E-posta adresini doğruladıktan sonra giriş yap. Gerekirse doğrulama iletisini yeniden gönder.';
+ if(code==='invalid_credentials')return 'E-posta adresi veya şifre doğru değil.';
+ if(code==='weak_password')return 'Daha güçlü ve en az 8 karakterli bir şifre seç.';
+ if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit'||e?.status===429)return 'Çok fazla istek gönderildi. Biraz bekleyip tekrar dene.';
+ if(code==='same_password')return 'Yeni şifren eskisinden farklı olmalı.';
+ if(code==='signup_disabled'||code==='email_provider_disabled')return 'E-posta üyeliği şu anda sunucuda etkin değil.';
+ if(mode==='forgot'||mode==='resend'||mode==='signup')return 'İstek tamamlanamadı. Bir süre sonra yeniden dene. Sorun sürerse destek ekibine bildir.';
+ return 'İşlem tamamlanamadı. Bağlantını kontrol edip tekrar dene.';
+}
+function openAccountDialog(){if(!$('accountDialog').open)$('accountDialog').showModal()}
+async function sendReset(email,member=false){
+ if(!cloudClient||authBusy||!email)return;
+ authBusy=true;controls();let message;
+ try{const r=await cloudClient.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL});if(r.error)throw r.error;message='Bu adrese ait bir hesap varsa şifre bağlantısı gönderildi. Spam klasörünü kontrol et ve bağlantıyı aynı tarayıcıda aç.'}
+ catch(e){message=authError(e,'forgot')}
+ finally{authBusy=false;controls()}
+ if(member)cloudStatus(message);else $('emailAuthStatus').textContent=message;
+}
+$('emailLoginTab').addEventListener('click',()=>setEmailMode('login'));
+$('emailSignupTab').addEventListener('click',()=>setEmailMode('signup'));
+$('emailForgotTab').addEventListener('click',()=>setEmailMode('forgot'));
+$('emailBackTab').addEventListener('click',()=>setEmailMode('login'));
+$('emailAuthForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!cloudClient||authBusy||cloudUser||recoverId)return;
+ const email=$('emailAuthAddress').value.trim(),password=$('emailAuthPassword').value,mode=emailMode;
+ if(mode==='forgot'){clearPasswords();await sendReset(email);return}
+ if(mode==='signup'&&(password.length<8||password!==$('emailAuthConfirm').value)){$('emailAuthStatus').textContent='Şifren en az 8 karakter olmalı ve iki şifre eşleşmeli.';return}
+ authBusy=true;controls();$('emailAuthStatus').textContent='İşlem yapılıyor…';
+ try{
+ const r=mode==='signup'?await cloudClient.auth.signUp({email,password,options:{emailRedirectTo:SITE_URL}}):await cloudClient.auth.signInWithPassword({email,password});
+ if(r.error)throw r.error;
+ clearPasswords();
+ if(mode==='signup'){
+   if(r.data?.session){await cloudClient.auth.signOut({scope:'local'});await selectAccount(null);$('emailAuthStatus').textContent='E-posta doğrulaması zorunlu değil gibi görünüyor. Güvenlik için kayıt oturumu kapatıldı; site yöneticisi doğrulama ayarını kontrol etmeli.';}
+   else{$('emailAuthStatus').textContent='Kayıt uygunsa doğrulama mesajı gönderildi. Gelen kutunu ve spam klasörünü kontrol et. Bağlantıyı bu tarayıcıda aç. Zaten bir Google hesabın varsa Google ile giriş yapabilirsin.';}
+ }else{$('emailAuthStatus').textContent='Giriş başarılı. Arşivin yükleniyor…';}
+ }catch(err){clearPasswords();$('emailAuthStatus').textContent=authError(err,mode)}
+ finally{authBusy=false;controls()}
+});
+$('emailResend').addEventListener('click',async()=>{
+ if(!cloudClient||authBusy||cloudUser||recoverId)return;const el=$('emailAuthAddress');if(!el.reportValidity())return;
+ authBusy=true;controls();clearPasswords();
+ try{const r=await cloudClient.auth.resend({type:'signup',email:el.value.trim(),options:{emailRedirectTo:SITE_URL}});if(r.error)throw r.error;$('emailAuthStatus').textContent='Doğrulanmamış bir kayıt varsa e-posta yeniden gönderildi. Gelen kutunu kontrol et.';}
+ catch(e){$('emailAuthStatus').textContent=authError(e,'resend')}
+ finally{authBusy=false;controls()}
+});
+$('memberPasswordReset').addEventListener('click',async()=>{if(!cloudUser?.email)return;if(confirm('Hesabına şifre belirleme bağlantısı gönderilsin mi?'))await sendReset(cloudUser.email,true)});
+$('recoveryForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!cloudClient||!recoverId||authBusy)return;
+ const target=recoverId,p=$('recoveryPassword').value;
+ if(p.length<8||p!==$('recoveryConfirm').value){$('recoveryStatus').textContent='Şifreler eşleşmeli ve en az 8 karakter olmalı.';return}
+ authBusy=true;controls();
+ try{
+ const verified=await cloudClient.auth.getUser();if(verified.error||verified.data?.user?.id!==target||recoverId!==target)throw Error('Oturum doğrulanamadı');
+ const r=await cloudClient.auth.updateUser({password:p});if(r.error)throw r.error;
+ recoverId=null;recoveryRequestedId=null;clearPasswords();cloudStatus('Şifren güncellendi. Hesabını kullanmaya devam edebilirsin.');toast('Şifre başarıyla güncellendi.');
+ }catch(err){clearPasswords();$('recoveryStatus').textContent=authError(err,'recovery')}
+ finally{authBusy=false;controls()}
+});
+$('recoveryCancel').addEventListener('click',async()=>{
+ if(!cloudClient||authBusy)return;authBusy=true;controls();
+ try{const r=await cloudClient.auth.signOut({scope:'local'});if(r.error)throw r.error;recoverId=null;recoveryRequestedId=null;clearPasswords();await selectAccount(null);setEmailMode('login');cloudStatus('Şifre değiştirme iptal edildi.');}
+ catch(e){$('recoveryStatus').textContent='Çıkış yapılamadı. Tekrar dene.'}
+ finally{authBusy=false;controls()}
+});
+function handleAuthEvent(event,session){
+ const sequence=++authEventSequence;
+ if(event==='PASSWORD_RECOVERY'&&session?.user?.id)recoveryRequestedId=session.user.id;
+ if(!session)recoveryRequestedId=null;
+ setTimeout(async()=>{
+ if(sequence!==authEventSequence)return;
+ if(!session){recoverId=null;clearPasswords();await selectAccount(null);controls();return}
+ try{
+ const r=await cloudClient.auth.getUser();if(sequence!==authEventSequence)return;
+ if(r.error||!r.data?.user||r.data.user.id!==session.user.id){cloudStatus('Oturum doğrulanamadı. Tekrar giriş yap.');return}
+ const user=r.data.user;
+ if(recoveryRequestedId===user.id){recoverId=user.id;$('recoveryIdentity').textContent=user.email||'Hesabın';$('recoveryStatus').textContent='';openAccountDialog();}
+ else if(recoverId&&recoverId!==user.id){recoverId=null;clearPasswords()}
+ await selectAccount(user);controls();if(authCallbackPending){openAccountDialog();authCallbackPending=false}
+ }catch{cloudStatus('Oturum doğrulanamadı.')}
+ },0);
+}
 async function initCloud(){
  if(location.origin!=='https://rezonansmusic.github.io'){cloudStatus('Hesap özelliği yalnızca yayın adresinde kullanılabilir.');controls();return}
- cloudStatus('Hesap bağlantısı hazırlanıyor…');try{
+ cloudStatus('Hesap bağlantısı hazırlanıyor…');const callbackParams=new URLSearchParams(location.search);authCallbackPending=callbackParams.has('code')||callbackParams.has('error');try{
  const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1';script.async=true;script.referrerPolicy='no-referrer';
  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{script.remove();reject(Error('Bağlantı zaman aşımı'))},12000);script.onload=()=>{clearTimeout(timer);resolve()};script.onerror=()=>{clearTimeout(timer);reject(Error('Bağlantı kurulamadı'))};document.head.append(script)});
  cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'rezonans.auth.v1'}});
- cloudClient.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{if(!session){await selectAccount(null);return}try{const r=await cloudClient.auth.getUser();if(r.error||!r.data?.user){cloudStatus('Oturum doğrulanamadı. Misafir arşivi kullanılabilir.');return}await selectAccount(r.data.user)}catch{cloudStatus('Oturum doğrulanamadı.')}} ,0)});
- cloudStatus('Google girişi hazır (test).');controls();
+ cloudClient.auth.onAuthStateChange(handleAuthEvent);
+ cloudStatus('Hesap bağlantısı hazır.');controls();if(authCallbackPending){openAccountDialog();if(callbackParams.has('error')){$('emailAuthStatus').textContent='Bağlantı geçersiz veya süresi dolmuş olabilir. Yeni bağlantı iste.';authCallbackPending=false;}}
  }catch{cloudStatus('Hesap bağlantısı kurulamadı. Misafir arşivi çalışmaya devam eder.');controls()}
 }
 
-load();loadLists();loadExtras();refreshWrapped();setType('song');setView('all');initCloud();
+load();loadLists();loadExtras();refreshWrapped();setType('song');setView('all');setEmailMode('login');initCloud();
 </script>
 </body>
 </html>
