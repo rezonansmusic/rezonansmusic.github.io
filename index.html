@@ -60,6 +60,8 @@ input:not([type=range]),select,textarea{background:var(--low);border-color:var(-
 @media(max-width:640px){.nav{overflow-y:hidden}.nav-divider{display:none}.analysis-grid{grid-template-columns:1fr}.artist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artist-hero{grid-template-columns:80px minmax(0,1fr);gap:12px}.artist-hero .cover{width:80px;height:80px}.artist-hero h2{font-size:21px}.duel-grid{gap:8px}.duel-card{padding:9px}.duel-card h3{font-size:14px}.tier-row{grid-template-columns:43px minmax(0,1fr);gap:6px}.tier-tracks{grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:6px}.wrapped-stats{grid-template-columns:1fr 1fr}.wrapped-hero{padding:17px}.wrapped-hero h2{font-size:25px}}
 .tournament-setup{max-width:680px;margin:auto;padding:12px 0 20px}.tournament-setup h2{font-size:25px;letter-spacing:-.5px}.size-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:20px 0}.size-option{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 8px;background:var(--low);border-color:var(--line)}.size-option strong{font-size:23px;line-height:1.2;color:var(--accent)}.size-option small{font-size:11px;color:var(--muted)}.size-option.active{border-color:var(--accent);background:var(--accent-dark)}.tournament-start{width:100%;padding:13px;font-weight:700}.tournament-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.tournament-head h2{font-size:24px;letter-spacing:-.6px}.tournament-head .muted{font-size:12px}.tournament-progress{height:8px;background:var(--low);border-radius:999px;overflow:hidden;margin:12px 0 20px}.tournament-progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .2s}.tournament-pair{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:14px;max-width:850px;margin:0 auto;align-items:center}.tournament-pair .versus{text-align:center;font-size:13px;font-weight:800;letter-spacing:1px;color:var(--muted)}.tournament-pair .duel-card{padding:12px;border-radius:16px;gap:9px;transition:transform .15s,border-color .15s,background .15s}.tournament-pair .duel-card:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--accent-dark)}.tournament-pair .duel-card:active{transform:scale(.985)}.tournament-pair .duel-card .cover{border-radius:10px}.tournament-pair .duel-card h3{font-size:clamp(14px,2vw,20px);line-height:1.3}.tournament-pair .duel-card .pick-label{display:block;border-radius:8px;background:var(--panel2);padding:10px;text-align:center;font-size:13px;font-weight:650;color:var(--accent)}.tournament-pair .duel-card:hover .pick-label{background:var(--accent);color:var(--on-accent)}.bracket-panel{margin-top:24px;border-top:1px solid var(--line);padding-top:17px}.bracket-panel summary{cursor:pointer;color:var(--accent);font-weight:650}.bracket-scroll{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:16px 0 8px;scrollbar-color:var(--border-light) var(--low)}.bracket-round{flex:0 0 205px;min-width:0;display:grid;gap:9px}.bracket-round h3{font-size:13px;color:var(--muted);margin-bottom:2px}.bracket-match{border:1px solid var(--line);border-radius:10px;background:var(--low);overflow:hidden}.bracket-match.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.bracket-entry{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;color:var(--muted);font-size:11px;min-width:0}.bracket-entry+.bracket-entry{border-top:1px solid var(--line)}.bracket-entry span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bracket-entry.won{background:var(--accent-dark);color:var(--accent);font-weight:700}.bracket-entry.lost{opacity:.65}.bracket-entry.pending{font-style:italic}.champion{max-width:520px;margin:10px auto 22px;padding:23px;text-align:center;border:1px solid var(--border-light);background:linear-gradient(150deg,var(--glow),var(--low));border-radius:19px;display:grid;gap:12px;justify-items:center}.champion .cover{width:min(100%,250px);height:auto;aspect-ratio:1/1;font-size:65px;border-radius:13px}.champion h2{font-size:29px;overflow-wrap:anywhere;line-height:1.2}.champion .champion-label{font-weight:750;color:var(--accent);font-size:12px;letter-spacing:1.5px}.champion .sub{margin:0}.tournament-details{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tournament-details span{font-size:12px;color:var(--accent);padding:6px 9px;border:1px solid var(--border-light);border-radius:20px}.tournament-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0}.tournament-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}.tournament-controls button{min-width:100px}
 @media(max-width:640px){.tournament-pair{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:5px}.tournament-pair .duel-card{padding:7px;gap:7px}.tournament-pair .versus{font-size:10px;letter-spacing:0}.tournament-pair .duel-card .pick-label{padding:7px;font-size:11px}.tournament-head h2{font-size:20px}.bracket-round{flex-basis:170px}.size-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.champion{padding:16px}.champion h2{font-size:23px}}
+
+#accountDialog{max-width:540px;width:calc(100% - 28px);max-height:90vh;overflow:auto} #accountDialog h2{margin:0 0 6px} #accountDialog .account-head{display:flex;align-items:center;justify-content:space-between;gap:12px} #accountDialog .account-grid{display:grid;gap:12px} #accountDialog section{border:1px solid var(--line);background:var(--low);padding:14px;border-radius:12px;margin-top:14px} #accountDialog h3{margin:0 0 8px} #accountDialog .account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} #accountStatus{padding:10px;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere} #accountDialog input:not([type=checkbox]),#accountDialog textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px} #accountDialog .field{margin:10px 0} #accountDialog [hidden]{display:none!important} #accountBtn{white-space:nowrap} #cloudSide{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -75,10 +77,10 @@ input:not([type=range]),select,textarea{background:var(--low);border-color:var(-
 <button data-view="playlists"><span class="icon">≡</span> Listelerim <span class="count" id="navLists">0</span></button>
 <div class="nav-divider" aria-hidden="true"></div><button data-view="artists"><span class="icon">◎</span> Sanatçılar</button><button data-view="taste"><span class="icon">◉</span> Müzik zevkim</button><button data-view="wrapped"><span class="icon">✦</span> Wrapped</button><button data-view="tiers"><span class="icon">▤</span> Tier List</button><button data-view="duel"><span class="icon">⇄</span> Turnuva</button>
 </nav>
-<div class="side-bottom"><p>Veriler yalnızca bu tarayıcıda saklanır. Arşivini düzenli olarak yedekle.</p><button id="exportBtn">↓ Yedekle (JSON)</button><button id="importBtn">↑ Yedek içe aktar</button><input type="file" id="importInput" accept=".json,application/json" hidden></div>
+<div class="side-bottom"><p><span id="cloudSide">Misafir arşivi · Bu tarayıcıda saklanır.</span></p><button id="exportBtn">↓ Yedekle (JSON)</button><button id="importBtn">↑ Yedek içe aktar</button><input type="file" id="importInput" accept=".json,application/json" hidden></div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">Müzik günlüğü</div><h1 id="pageTitle">Müzik arşivim</h1><p class="sub" id="pageSub">Dinlediklerini değerlendir, favorilerini biriktir.</p></div><div class="top-actions"><div class="theme-control"><label for="themeSelect">Tema</label><select id="themeSelect" aria-label="Renk paleti"><option value="navy">Gece mavisi</option><option value="purple">Dumanlı mor</option><option value="analog">Sıcak analog</option><option value="graphite">Grafit monokrom</option><option value="forest">Koyu orman</option></select></div><button class="primary" id="newBtn">＋ Yeni puanlama</button></div></header>
+<header class="top"><div><div class="eyebrow">Müzik günlüğü</div><h1 id="pageTitle">Müzik arşivim</h1><p class="sub" id="pageSub">Dinlediklerini değerlendir, favorilerini biriktir.</p></div><div class="top-actions"><div class="theme-control"><label for="themeSelect">Tema</label><select id="themeSelect" aria-label="Renk paleti"><option value="navy">Gece mavisi</option><option value="purple">Dumanlı mor</option><option value="analog">Sıcak analog</option><option value="graphite">Grafit monokrom</option><option value="forest">Koyu orman</option></select></div><button id="accountBtn" type="button">♙ Hesap</button><button class="primary" id="newBtn">＋ Yeni puanlama</button></div></header>
 <section class="stats" id="mainStats" aria-label="Arşiv istatistikleri">
 <div class="stat"><span>Şarkılar</span><strong id="statSongs">0</strong></div>
 <div class="stat"><span>Albümler</span><strong id="statAlbums">0</strong></div>
@@ -127,6 +129,14 @@ input:not([type=range]),select,textarea{background:var(--low);border-color:var(-
 </main>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
+<dialog id="accountDialog" class="dialog" aria-labelledby="accountTitle">
+<div class="account-head"><h2 id="accountTitle">Rezonans hesabı</h2><button id="accountClose" type="button" aria-label="Kapat">×</button></div>
+<p id="accountStatus" role="status" aria-live="polite">Bağlantı hazırlanıyor…</p>
+<section id="guestAccount"><h3>Arşivin her yerde yanında</h3><p>Üyelik isteğe bağlı. Misafir arşivin tarayıcıda kalır; hesabına giriş yaptığında ayrı bir arşiv açılır.</p><div class="account-actions"><button class="primary" id="googleLogin" type="button" disabled>Google ile giriş yap</button></div><p class="muted">Google girişi test aşamasında. E-posta ve şifre ile üyelik, doğrulama servisi kurulduğunda eklenecek.</p></section>
+<div id="memberAccount" hidden>
+<section><h3>Bulut arşivi</h3><p id="accountIdentity"></p><p class="muted">Puanlamalar, listeler, favoriler ve sanatçı notları yalnızca hesabına kaydedilir. Bu cihazdaki hesap önbelleği çevrimdışı düzenlemeleri korur.</p><div class="account-actions"><button id="cloudSyncBtn" type="button" class="primary">Şimdi eşitle</button><button id="guestImportBtn" type="button">Misafir arşivini kopyala</button><button id="signOutBtn" type="button">Çıkış yap</button></div><div id="accountConflict" hidden><p>Yerel arşiv ve bulut arşivi değişmiş. Otomatik üzerine yazma durduruldu. Önce JSON yedeği al.</p><div class="account-actions"><button id="conflictDownload" type="button">Yerel JSON yedeği</button><button id="conflictRemote" type="button">Buluttakini kullan</button><button id="conflictLocal" type="button">Yereldekini gönder</button></div></div></section>
+<section><h3>Profil ayarları</h3><form id="memberProfile" class="account-grid"><label>Kullanıcı adı<input id="accountUsername" required maxlength="32" minlength="3" pattern="[a-z0-9_]{3,32}" placeholder="rezonans_kullanici" autocomplete="off"></label><label>Görünen ad<input id="accountDisplayName" maxlength="80"></label><label>Hakkımda<textarea id="accountBio" rows="3" maxlength="500"></textarea></label><label><input id="accountPublic" type="checkbox"> Profilim herkese açık olsun</label><p class="muted">Yalnızca kullanıcı adı, görünen ad ve hakkımda bilgisi herkese açılır. Puanlamaların ve arşivin her zaman özeldir.</p><button type="submit" id="profileSave" class="primary" disabled>Profili kaydet</button><p id="profileStatus" role="status"></p></form></section>
+</div></dialog>
 <dialog class="dialog" id="confirmDialog"><h2 id="dialogTitle">Emin misin?</h2><p id="dialogText"></p><form method="dialog" class="form-actions"><button value="cancel">Vazgeç</button><button class="danger" value="confirm">Onayla</button></form></dialog>
 <dialog class="dialog list-dialog" id="listDialog">
 <h2 id="listDialogTitle">Yeni liste</h2>
@@ -152,7 +162,7 @@ const guided={
 };
 const emotionLabels=['Melankoli','Nostalji','Yalnızlık','Huzur','Özlem','Öfke','Enerji','Umut','Kaygı','Karanlık','Özgürlük','Aşk','Boşluk','Coşku'];
 const newEvaluation=()=>({technical:Array(6).fill(5),emotional:Array(6).fill(5),emotionalWeight:60,tags:[]});
-const key='rezonans.music.archive.v1',listKey='rezonans.music.playlists.v1',metaKey='rezonans.extras.v1';let coverSource='',coverCredit='';
+const guestKeys=['rezonans.music.archive.v1','rezonans.music.playlists.v1','rezonans.extras.v1'];let [key,listKey,metaKey]=guestKeys;let coverSource='',coverCredit='';
 const genreDefaults=['Post-punk','Indie','Indie rock','Indie pop','Cloud rap','Dark pop','Alternative rock','Rock','Pop','Hip-hop','Rap','Trap','Emo rap','Synthpop','New wave','Shoegaze','Dream pop','Electronic','Ambient','Jazz','Blues','R&B','Metal','Punk','Folk','Klasik','Türkçe rap','Türkçe rock'];
 const contextDefaults=['Gece','Sabah','Öğle','Akşam','Yağmur','Kar','Güneş','Bulutlu','Yürüyüş','Yolculuk','Spor','Çalışma','Evde','Yalnızken','Arkadaşlarla','Araba sürerken','Dinlenirken'];
 const advancedViews=['artists','taste','wrapped','tiers','duel'];const tierNames=['S','A','B','C','D'];let genres=[],contexts=[],extras={artists:[],wrapped:[]},selectedArtist='',artistDraft=null,artistPhotoVersion=0,tierMode='auto',tournament=null,tournamentSize='all',bracketOpen=false,wrappedYear=null;
@@ -165,7 +175,7 @@ function cleanSummary(raw){if(!raw||!Number.isInteger(raw.year)||raw.year<2027||
 function cleanExtras(raw){if(!raw||typeof raw!=='object')return null;return {artists:Array.isArray(raw.artists)?raw.artists.map(cleanArtist).filter(Boolean):[],wrapped:Array.isArray(raw.wrapped)?raw.wrapped.map(cleanSummary).filter(Boolean):[]}}
 function mergeExtras(a,b){const artists=new Map(a.artists.map(x=>[x.key,x]));for(const x of b.artists){const old=artists.get(x.key);if(!old||x.updatedAt>old.updatedAt)artists.set(x.key,x)}const wrapped=new Map(a.wrapped.map(x=>[x.year,x]));for(const x of b.wrapped)if(!wrapped.has(x.year))wrapped.set(x.year,x);return {artists:[...artists.values()],wrapped:[...wrapped.values()]}}
 function loadExtras(){try{const raw=localStorage.getItem(metaKey);if(raw)extras=cleanExtras(JSON.parse(raw))||extras}catch{toast('Ek profil verileri okunamadı. Yedeğini kontrol et.')}}
-function persistExtras(next){try{localStorage.setItem(metaKey,JSON.stringify(next));extras=next;return true}catch{toast('Ek bilgiler kaydedilemedi. Tarayıcı depolamasını kontrol et.');return false}}
+function persistExtras(next){try{localStorage.setItem(metaKey,JSON.stringify(next));extras=next;cloudChanged();return true}catch{toast('Ek bilgiler kaydedilemedi. Tarayıcı depolamasını kontrol et.');return false}}
 let playlists=[],selectedList=null,listDraft=null,listCoverVersion=0,quickSong=null,quickChoices=new Set();
 let records=[],type='song',view='all',ratings=Array(7).fill(5),tracks=[],evaluation=newEvaluation(),cover='',editing=null,toastTimer,coverVersion=0;
 const fmt=(x,n=2)=>Number(x).toLocaleString('tr-TR',{minimumFractionDigits:n,maximumFractionDigits:n});
@@ -185,8 +195,8 @@ function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTime
 function notice(msg,error=false){$('formNotice').textContent=msg;$('formNotice').classList.toggle('error',error)}
 function cleanList(raw){if(!raw||typeof raw!=='object'||typeof raw.id!=='string'||!raw.id||typeof raw.name!=='string'||!raw.name.trim()||!Array.isArray(raw.songIds)||raw.songIds.some(id=>typeof id!=='string'||!id))return null;return {id:raw.id.slice(0,150),name:raw.name.trim().slice(0,150),description:typeof raw.description==='string'?raw.description.trim().slice(0,2000):'',cover:safeCover(raw.cover),songIds:[...new Set(raw.songIds)],createdAt:Number.isFinite(raw.createdAt)?raw.createdAt:Date.now(),updatedAt:Number.isFinite(raw.updatedAt)?raw.updatedAt:Date.now()}}
 function pruneLists(ls,recs){const ids=new Set(recs.filter(r=>r.type==='song').map(r=>r.id));return ls.map(l=>{const songIds=l.songIds.filter(id=>ids.has(id));return songIds.length===l.songIds.length?l:{...l,songIds,updatedAt:Date.now()}})}
-function persist(next,nextLists=playlists,nextExtras=extras){refreshWrapped();nextExtras=mergeExtras(extras,nextExtras);const safe=pruneLists(nextLists,next),writes=[[key,JSON.stringify(next)]];if(JSON.stringify(safe)!==JSON.stringify(playlists))writes.push([listKey,JSON.stringify(safe)]);if(JSON.stringify(nextExtras)!==JSON.stringify(extras))writes.push([metaKey,JSON.stringify(nextExtras)]);const saved=[];try{for(const [k,v] of writes){const old=localStorage.getItem(k);localStorage.setItem(k,v);saved.push([k,old])}}catch(e){for(const [k,old] of saved.reverse()){try{if(old===null)localStorage.removeItem(k);else localStorage.setItem(k,old)}catch{}}notice('Kaydedilemedi. Tarayıcı depolaması dolu veya engellenmiş olabilir.',true);toast('Kayıt başarısız.');return false}records=next;playlists=safe;extras=nextExtras;refreshWrapped();renderArchive();return true}
-function persistLists(next){try{const safe=pruneLists(next,records);localStorage.setItem(listKey,JSON.stringify(safe));playlists=safe;renderArchive();return true}catch(e){toast('Liste kaydedilemedi. Tarayıcı depolaması dolu veya engellenmiş olabilir.');return false}}
+function persist(next,nextLists=playlists,nextExtras=extras){refreshWrapped();nextExtras=mergeExtras(extras,nextExtras);const safe=pruneLists(nextLists,next),writes=[[key,JSON.stringify(next)]];if(JSON.stringify(safe)!==JSON.stringify(playlists))writes.push([listKey,JSON.stringify(safe)]);if(JSON.stringify(nextExtras)!==JSON.stringify(extras))writes.push([metaKey,JSON.stringify(nextExtras)]);const saved=[];try{for(const [k,v] of writes){const old=localStorage.getItem(k);localStorage.setItem(k,v);saved.push([k,old])}}catch(e){for(const [k,old] of saved.reverse()){try{if(old===null)localStorage.removeItem(k);else localStorage.setItem(k,old)}catch{}}notice('Kaydedilemedi. Tarayıcı depolaması dolu veya engellenmiş olabilir.',true);toast('Kayıt başarısız.');return false}records=next;playlists=safe;extras=nextExtras;refreshWrapped();renderArchive();cloudChanged();return true}
+function persistLists(next){try{const safe=pruneLists(next,records);localStorage.setItem(listKey,JSON.stringify(safe));playlists=safe;renderArchive();cloudChanged();return true}catch(e){toast('Liste kaydedilemedi. Tarayıcı depolaması dolu veya engellenmiş olabilir.');return false}}
 function loadLists(){try{const raw=localStorage.getItem(listKey);if(raw){const parsed=JSON.parse(raw);if(!Array.isArray(parsed))throw Error('format');playlists=pruneLists(parsed.map(cleanList).filter(Boolean),records)}}catch(e){toast('Listeler okunamadı. Yedeğini kontrol et.')}}
 function songsInList(l){const byId=new Map(records.filter(r=>r.type==='song').map(r=>[r.id,r]));return l.songIds.map(id=>byId.get(id)).filter(Boolean)}
 function listStats(l){const songs=songsInList(l);const counts={};for(const r of songs){for(const tag of r.evaluation?.tags||[])counts[tag]=(counts[tag]||0)+1}return {songs,average:songs.length?songs.reduce((a,r)=>a+recordScore(r),0)/songs.length:null,top:songs.reduce((best,r)=>!best||recordScore(r)>recordScore(best)?r:best,null),emotion:Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'tr')),tagged:songs.filter(r=>r.evaluation?.tags.length).length}}
@@ -359,7 +369,111 @@ $('themeSelect').addEventListener('change',()=>applyTheme($('themeSelect').value
 $('goFavorites').addEventListener('click',()=>setView('favorites'));
 $('goLists').addEventListener('click',()=>setView('playlists'));
 try{applyTheme(localStorage.getItem(themeKey)||'navy',false)}catch(e){applyTheme('navy',false)}
-load();loadLists();loadExtras();refreshWrapped();setType('song');setView('all');
+
+/* Rezonans 7.0 — account storage, Google sign-in and guarded snapshot synchronization. */
+const CLOUD_URL='https://kqfhyqbjjzjfxvxnwwfx.supabase.co',CLOUD_KEY="sb_publishable_vB4RuS_0Gzey8mVMzoI0jw_N7PDBHrl",SITE_URL='https://rezonansmusic.github.io/';
+let cloudClient=null,cloudUser=null,cloudEpoch=0,cloudMeta={revision:0,dirty:false},cloudTimer=null,cloudBusy=false,cloudConflict=false,cloudLoading=false,cloudPending=false,cloudPrepared=false,cloudStorageFailed=false;
+const snapshot=()=>({version:1,records,playlists,extras});
+const metadataKey=id=>'rezonans.cloud.metadata.v1.'+id;
+const accountKeys=id=>guestKeys.map(k=>k+'.account.'+id);
+const same=(a,b)=>canonical(a)===canonical(b);
+function canonical(x){if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';return JSON.stringify(x)}
+function cloudStatus(msg){$('accountStatus').textContent=msg;$('cloudSide').textContent=cloudUser?'Hesap arşivi · '+msg:'Misafir arşivi · Bu tarayıcıda saklanır.';$('accountBtn').textContent=cloudUser?(cloudMeta.dirty?'♙ Hesabım •':'♙ Hesabım'):'♙ Hesap'}
+function controls(){const active=!!cloudUser; $('guestAccount').hidden=active;$('memberAccount').hidden=!active;$('accountConflict').hidden=!cloudConflict;$('googleLogin').disabled=!cloudClient||cloudLoading;$('cloudSyncBtn').disabled=!active||cloudBusy||cloudLoading;$('guestImportBtn').disabled=!active||cloudLoading;$('signOutBtn').disabled=!active||cloudBusy||cloudLoading;$('profileSave').disabled=!active||!cloudPrepared||cloudLoading;for(const id of ['conflictRemote','conflictLocal'])$(id).disabled=cloudBusy||cloudLoading;}
+function readMeta(id){try{const m=JSON.parse(localStorage.getItem(metadataKey(id))||'null');if(m&&Number.isSafeInteger(m.revision)&&m.revision>=0&&typeof m.dirty==='boolean')return m}catch{}return {revision:0,dirty:false}}
+function writeMeta(){if(!cloudUser)return false;try{localStorage.setItem(metadataKey(cloudUser.id),JSON.stringify(cloudMeta));return true}catch{cloudStorageFailed=true;return false}}
+function rawArchive(ks){const read=(k,fallback)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(fallback));return {version:1,records:read(ks[0],[]),playlists:read(ks[1],[]),extras:read(ks[2],{artists:[],wrapped:[]})}}
+function validateArchive(a){if(!a||a.version!==1||!Array.isArray(a.records)||!Array.isArray(a.playlists)||!a.extras||typeof a.extras!=='object')throw Error('Arşiv biçimi geçersiz.');const rec=a.records.map(clean),ls=a.playlists.map(cleanList),ex=cleanExtras(a.extras);if(rec.some(x=>!x)||ls.some(x=>!x)||!ex)throw Error('Arşivde geçersiz kayıt var.');return {version:1,records:rec,playlists:pruneLists(ls,rec),extras:ex}}
+function writeSnapshot(a){const v=validateArchive(a),ws=[[key,JSON.stringify(v.records)],[listKey,JSON.stringify(v.playlists)],[metaKey,JSON.stringify(v.extras)]],old=[];try{for(const [k,value] of ws){old.push([k,localStorage.getItem(k)]);localStorage.setItem(k,value)}}catch(e){for(const [k,value] of old.reverse()){try{if(value===null)localStorage.removeItem(k);else localStorage.setItem(k,value)}catch{}}throw Error('Cihazda yeterli depolama yok. Arşiv değiştirilmedi.')}records=v.records;playlists=v.playlists;extras=v.extras;selectedList=null;selectedArtist='';tournament=null;resetEditor('song');setView('all');}
+function cloudChanged(){if(!cloudUser)return;cloudMeta.dirty=true;writeMeta();cloudStatus(cloudConflict?'Çakışma var; yerel değişiklikler korundu.':'Yerel değişiklik kaydedildi; eşitleme bekleniyor.');if(!cloudLoading&&!cloudConflict&&!cloudStorageFailed){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(false),900)}}
+function reportConflict(){cloudConflict=true;cloudStatus('Çakışma: bulut ve yerel arşiv farklı.');controls()}
+function currentAccount(id,epoch){return cloudUser?.id===id&&cloudEpoch===epoch}
+async function syncCloud(manual=false,choice=''){
+ if(!cloudClient||!cloudUser||cloudLoading)return;
+ if(cloudBusy){cloudPending=true;return;}
+ if(cloudConflict&&!choice&&!manual)return;
+ if(cloudStorageFailed){cloudStatus('Yerel depolama sorunu. JSON yedeği alıp sayfayı yeniden aç.');return}
+ clearTimeout(cloudTimer);cloudBusy=true;cloudPending=false;controls();cloudStatus('Bulut eşitleniyor…');
+ const id=cloudUser.id,epoch=cloudEpoch;let starting=JSON.stringify(snapshot());
+ try{
+ const q=await cloudClient.from('rezonans_archives').select('archive,revision').eq('user_id',id).maybeSingle();
+ if(!currentAccount(id,epoch))return;if(q.error)throw q.error;
+ const row=q.data,remoteRev=row?.revision||0,hasRemote=!!row;
+ if(row&&(!Number.isSafeInteger(remoteRev)||remoteRev<1))throw Error('Geçersiz bulut sürümü.');
+ let local=snapshot();const unchanged=starting===JSON.stringify(local);
+ if(choice==='remote'){
+   if(!unchanged){reportConflict();return}
+   writeSnapshot(row?row.archive:{version:1,records:[],playlists:[],extras:{artists:[],wrapped:[]}});cloudMeta={revision:remoteRev,dirty:false};writeMeta();cloudConflict=false;
+ }else if(choice==='local'||cloudMeta.dirty){
+   if(choice!=='local'&&remoteRev!==cloudMeta.revision){reportConflict();return}
+   const sending=JSON.stringify(local);
+   if(new Blob([sending]).size>8000000)throw Error('Bulut arşiv boyutu sınırına ulaşıldı. JSON yedeğini koru.');
+   const payload={archive:local,revision:remoteRev+1,updated_at:new Date().toISOString()};
+   const result=hasRemote?await cloudClient.from('rezonans_archives').update(payload).eq('user_id',id).eq('revision',remoteRev).select('revision').maybeSingle():await cloudClient.from('rezonans_archives').insert({user_id:id,...payload}).select('revision').single();
+   if(!currentAccount(id,epoch))return;
+   if(result.error){if(result.error.code==='23505'){reportConflict();return}throw result.error}
+   if(!result.data){reportConflict();return}
+   cloudMeta={revision:result.data.revision,dirty:JSON.stringify(snapshot())!==sending};writeMeta();cloudConflict=false;
+ }else if(hasRemote&&remoteRev!==cloudMeta.revision){
+   if(!unchanged||view==='rate'||editing!==null){reportConflict();return}
+   writeSnapshot(row.archive);cloudMeta={revision:remoteRev,dirty:false};writeMeta();cloudConflict=false;
+ }else if(!hasRemote&&cloudMeta.revision>0){reportConflict();return}
+ else if(!hasRemote&&!cloudMeta.dirty){
+   const result=await cloudClient.from('rezonans_archives').insert({user_id:id,archive:local,revision:1}).select('revision').single();
+   if(!currentAccount(id,epoch))return;if(result.error){if(result.error.code==='23505'){reportConflict();return}throw result.error}
+   cloudMeta={revision:result.data.revision,dirty:JSON.stringify(snapshot())!==JSON.stringify(local)};writeMeta();
+ }else cloudConflict=false;
+ if(cloudStorageFailed)cloudStatus('Bulut işlemi tamamlandı ancak cihaz önbelleği kaydedilemedi. Yedek al.');
+ else cloudStatus(cloudMeta.dirty?'Yeni değişiklikler eşitlenecek.':'Bulut arşivi güncel.');
+ }catch(e){if(currentAccount(id,epoch))cloudStatus('Eşitleme tamamlanamadı. Yerel arşiv korundu: '+(e?.message||'Bağlantı hatası'))}
+ finally{if(currentAccount(id,epoch)){cloudBusy=false;controls();if((cloudPending||cloudMeta.dirty&&starting!==JSON.stringify(snapshot()))&&!cloudConflict&&!cloudStorageFailed){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(false),1200)}}}
+}
+async function loadMyProfile(id,epoch){
+ $('profileStatus').textContent='Profil yükleniyor…';cloudPrepared=false;controls();
+ try{const r=await cloudClient.from('rezonans_profiles').select('username,display_name,bio,is_public').eq('user_id',id).maybeSingle();if(!currentAccount(id,epoch))return;if(r.error)throw r.error;
+ const p=r.data;$('accountUsername').value=p?.username||'';$('accountDisplayName').value=p?.display_name||'';$('accountBio').value=p?.bio||'';$('accountPublic').checked=p?.is_public===true;
+ cloudPrepared=true;$('profileStatus').textContent=p?'Profilini güncelleyebilirsin.':'Bir kullanıcı adı seçerek profilini oluştur.'; }
+ catch(e){if(currentAccount(id,epoch))$('profileStatus').textContent='Profil yüklenemedi. Hesabı yeniden aç.'}
+ finally{if(currentAccount(id,epoch))controls()}
+}
+async function selectAccount(user){
+ if((user?.id||null)===(cloudUser?.id||null))return;
+ cloudEpoch++;clearTimeout(cloudTimer);cloudPending=false;cloudBusy=false;cloudConflict=false;cloudLoading=true;cloudPrepared=false;cloudStorageFailed=false;
+ cloudUser=user||null;[key,listKey,metaKey]=user?accountKeys(user.id):guestKeys;
+ records=[];playlists=[];extras={artists:[],wrapped:[]};selectedList=null;selectedArtist='';tournament=null;
+ try{load();loadLists();loadExtras();cloudMeta=user?readMeta(user.id):{revision:0,dirty:false};if(user&&cloudMeta.revision===0&&(records.length||playlists.length||extras.artists.length||extras.wrapped.length))cloudMeta.dirty=true;resetEditor('song');setView('all');}
+ catch(e){toast('Arşiv yüklenemedi; kayıtların silinmedi.');}
+ cloudLoading=false;controls();$('accountIdentity').textContent=user?.email||'Google hesabı';
+ if(user){const epoch=cloudEpoch;await Promise.all([syncCloud(true),loadMyProfile(user.id,epoch)]);}
+ else cloudStatus('Misafir olarak kullanıyorsun.');
+}
+$('accountBtn').addEventListener('click',()=>{if(!$('accountDialog').open)$('accountDialog').showModal();if(cloudUser&&!cloudPrepared&&!cloudLoading)loadMyProfile(cloudUser.id,cloudEpoch)});
+$('accountClose').addEventListener('click',()=>$('accountDialog').close());
+$('googleLogin').addEventListener('click',async()=>{if(!cloudClient)return;$('googleLogin').disabled=true;cloudStatus('Google girişine yönlendiriliyor…');try{const r=await cloudClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE_URL}});if(r.error)throw r.error}catch(e){cloudStatus('Google girişine bağlanılamadı: '+(e?.message||'Hata'));controls()}});
+$('cloudSyncBtn').addEventListener('click',()=>syncCloud(true));
+$('conflictDownload').addEventListener('click',()=>$('exportBtn').click());
+$('conflictRemote').addEventListener('click',()=>{if(confirm('Yerel hesabındaki arşiv buluttaki sürümle değiştirilecek. JSON yedeği aldın mı?'))syncCloud(true,'remote')});
+$('conflictLocal').addEventListener('click',()=>{if(confirm('Bulut arşivi, bu cihazdaki hesap arşivi ile değiştirilecek. Devam edilsin mi?'))syncCloud(true,'local')});
+$('signOutBtn').addEventListener('click',async()=>{if(!cloudClient||!cloudUser)return;if(cloudMeta.dirty&&!confirm('Eşitlenmemiş değişiklikler bu cihazın hesap önbelleğinde kalacak. Çıkış yapılsın mı?'))return;try{const r=await cloudClient.auth.signOut({scope:'local'});if(r.error)throw r.error;await selectAccount(null);cloudStatus('Çıkış yapıldı. Misafir arşivin korundu.')}catch(e){cloudStatus('Çıkış yapılamadı: '+(e?.message||'Hata'))}});
+$('guestImportBtn').addEventListener('click',()=>{if(!cloudUser)return;try{const g=validateArchive(rawArchive(guestKeys));if(!g.records.length&&!g.playlists.length&&!g.extras.artists.length&&!g.extras.wrapped.length){toast('Bu cihazda misafir arşivi bulunmuyor.');return}if(!confirm(g.records.length+' kayıt ve '+g.playlists.length+' liste hesabına kopyalanacak. Misafir arşivin silinmeyecek.'))return;const merge=(a,b)=>{const m=new Map(a.map(x=>[x.id,x]));for(const x of b){const prev=m.get(x.id);if(!prev||x.updatedAt>prev.updatedAt)m.set(x.id,x)}return [...m.values()]};if(persist(merge(records,g.records),merge(playlists,g.playlists),mergeExtras(extras,g.extras)))toast('Misafir arşivi hesabına kopyalandı.')}catch(e){toast('Misafir arşivi okunamadı. Kayıtlar değiştirilmedi.')}});
+$('memberProfile').addEventListener('submit',async e=>{e.preventDefault();if(!cloudUser||!cloudPrepared)return;const id=cloudUser.id,epoch=cloudEpoch;const username=$('accountUsername').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,32}$/.test(username)){$('profileStatus').textContent='3–32 küçük harf, rakam veya alt çizgi kullan.';return}const pub=$('accountPublic').checked;if(pub&&!confirm('Kullanıcı adın, görünen adın ve hakkımda bilgisi herkese açık olacak. Onaylıyor musun?'))return;$('profileSave').disabled=true;
+ try{const r=await cloudClient.from('rezonans_profiles').upsert({user_id:id,username,display_name:$('accountDisplayName').value.trim(),bio:$('accountBio').value.trim(),is_public:pub,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(!currentAccount(id,epoch))return;if(r.error)throw r.error;$('profileStatus').textContent='Profil kaydedildi.'}
+ catch(err){if(currentAccount(id,epoch))$('profileStatus').textContent=err?.code==='23505'?'Kullanıcı adı başka birine ait.':'Profil kaydedilemedi.'}
+ finally{if(currentAccount(id,epoch))controls()}});
+window.addEventListener('online',()=>{if(cloudUser&&cloudMeta.dirty&&!cloudConflict)syncCloud(false)});
+window.addEventListener('storage',e=>{if(cloudUser&&[key,listKey,metaKey,metadataKey(cloudUser.id)].includes(e.key)){cloudConflict=true;cloudStorageFailed=true;cloudStatus('Başka sekmede hesap arşivi değişti. Bu sekmede JSON yedeği al ve yeniden yükle.');controls();}});
+async function initCloud(){
+ if(location.origin!=='https://rezonansmusic.github.io'){cloudStatus('Hesap özelliği yalnızca yayın adresinde kullanılabilir.');controls();return}
+ cloudStatus('Hesap bağlantısı hazırlanıyor…');try{
+ const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1';script.async=true;script.referrerPolicy='no-referrer';
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{script.remove();reject(Error('Bağlantı zaman aşımı'))},12000);script.onload=()=>{clearTimeout(timer);resolve()};script.onerror=()=>{clearTimeout(timer);reject(Error('Bağlantı kurulamadı'))};document.head.append(script)});
+ cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'rezonans.auth.v1'}});
+ cloudClient.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{if(!session){await selectAccount(null);return}try{const r=await cloudClient.auth.getUser();if(r.error||!r.data?.user){cloudStatus('Oturum doğrulanamadı. Misafir arşivi kullanılabilir.');return}await selectAccount(r.data.user)}catch{cloudStatus('Oturum doğrulanamadı.')}} ,0)});
+ cloudStatus('Google girişi hazır (test).');controls();
+ }catch{cloudStatus('Hesap bağlantısı kurulamadı. Misafir arşivi çalışmaya devam eder.');controls()}
+}
+
+load();loadLists();loadExtras();refreshWrapped();setType('song');setView('all');initCloud();
 </script>
 </body>
 </html>
